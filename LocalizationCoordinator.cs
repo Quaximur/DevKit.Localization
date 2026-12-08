@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using DevKit.Utils;
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
@@ -29,7 +29,6 @@ namespace DevKit.Localization
 
             if (LocalizationSettings.StringDatabase.IsTableLoaded(tableReference, locale))
             {
-                FLogger.LogGood($"{tableReference.TableCollectionName} {locale.Identifier.Code} is already loaded");
                 _activeTables.Add(tableTuple);
                 return;
             }
@@ -74,7 +73,7 @@ namespace DevKit.Localization
             }
             else
             {
-                FLogger.LogWarning<LocalizationCoordinator>($"{tableReference.TableCollectionName} {locale.Identifier.Code} is not acquired");
+                Debug.LogWarning($"{nameof(LocalizationCoordinator)}: {tableReference.TableCollectionName} {locale.Identifier.Code} is not acquired");
             }
         }
     }

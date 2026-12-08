@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DevKit.Utils;
 using UnityEngine;
 using UnityEngine.Localization.Tables;
 
@@ -12,8 +11,8 @@ namespace DevKit.Localization
     {
         public IReadOnlyList<TableReference> TableReferences => _tableReferences;
 
-        [SerializeField, InspectorReadOnly]
-        private InspectorReadonlyList<TableReference> _tableReferences;
+        [SerializeField, HideInInspector]
+        private List<TableReference> _tableReferences;
 
 #if UNITY_EDITOR
         [SerializeField] private UnityEditor.Localization.StringTableCollection[] _tables;
@@ -54,12 +53,12 @@ namespace DevKit.Localization
                     }
                     catch (Exception ex)
                     {
-                        FLogger.LogError($"Failed to add table reference for {table.name}: {ex.Message}");
+                        Debug.LogError($"{nameof(LocaleTableCollectionSO)}: Failed to add table reference for {table.name}: {ex.Message}");
                     }
                 }
                 else
                 {
-                    FLogger.LogWarning($"Null table in {nameof(LocaleTableCollectionSO)}: {name}");
+                    Debug.LogWarning($"{nameof(LocaleTableCollectionSO)}: Null table in the {name}");
                 }
             }
 #endif

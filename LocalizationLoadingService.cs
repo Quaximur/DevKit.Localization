@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using DevKit.Utils;
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
@@ -45,7 +45,7 @@ namespace DevKit.Localization
             }
             catch (OperationCanceledException)
             {
-                FLogger.LogError<LocalizationLoadingService>($"{nameof(LoadTablesAsync)} has been cancelled");
+                Debug.LogError($"{nameof(LocalizationLoadingService)}: {nameof(LoadTablesAsync)} has been cancelled");
                 throw;
             }
         }
