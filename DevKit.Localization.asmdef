@@ -14,7 +14,21 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [],
-    "versionDefines": [],
+    "defineConstraints": [
+        "DEVKIT_UNITY_LOCALIZATION",
+        "DEVKIT_UNITASK"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.localization",
+            "expression": "",
+            "define": "DEVKIT_UNITY_LOCALIZATION"
+        },
+        {
+            "name": "com.cysharp.unitask",
+            "expression": "",
+            "define": "DEVKIT_UNITASK"
+        }
+    ],
     "noEngineReferences": false
 }
