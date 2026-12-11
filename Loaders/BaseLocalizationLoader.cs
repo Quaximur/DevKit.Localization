@@ -24,6 +24,11 @@ namespace DevKit.Localization
             return _localizationLoadingService.LoadTablesAsync(token);
         }
 
+        public virtual void LoadTables()
+        {
+            _localizationLoadingService.LoadTables();
+        }
+
         public virtual void Dispose()
         {
             _localizationLoadingService?.Dispose();

@@ -8,5 +8,6 @@ namespace DevKit.Localization
     {
         public void Init(ILocalizationCoordinator coordinator);
         public UniTask LoadTablesAsync(CancellationToken token = default);
+        public void LoadTables();
     }
 }
