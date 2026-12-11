@@ -5,6 +5,6 @@ namespace DevKit.Localization
 {
     public interface ILocaleTableCollection
     {
-        IReadOnlyList<TableReference> TableReferences { get; }
+        public IReadOnlyList<TableReference> TableReferences { get; }
     }
 }

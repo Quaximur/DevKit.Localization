@@ -31,7 +31,6 @@ namespace DevKit.Localization
             token.ThrowIfCancellationRequested();
 
             _locale = LocalizationSettings.SelectedLocale;
-            var loadingLocale = _locale;
 
             try
             {
@@ -39,7 +38,7 @@ namespace DevKit.Localization
                 var loadings = new UniTask[count];
 
                 for (var i = 0; i < count; i++)
-                    loadings[i] = _coordinator.AcquireTableAsync(_tableCollection[i], loadingLocale);
+                    loadings[i] = _coordinator.AcquireTableAsync(_tableCollection[i], _locale);
 
                 await UniTask.WhenAll(loadings).AttachExternalCancellation(token);
             }
@@ -48,6 +47,14 @@ namespace DevKit.Localization
                 Debug.LogError($"{nameof(LocalizationLoadingService)}: {nameof(LoadTablesAsync)} has been cancelled");
                 throw;
             }
+        }
+
+        public void LoadTables()
+        {
+            _locale = LocalizationSettings.SelectedLocale;
+
+            for (var i = 0; i < _tableCollection.Count; i++)
+                _coordinator.AcquireTable(_tableCollection[i], _locale);
         }
 
 

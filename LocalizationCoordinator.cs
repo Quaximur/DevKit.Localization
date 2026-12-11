@@ -54,6 +54,39 @@ namespace DevKit.Localization
             }
         }
 
+        public void AcquireTable(TableReference tableReference, Locale locale)
+        {
+            var tableTuple = (tableReference, locale);
+            if (_tablesAcquiringMap.TryGetValue(tableTuple, out var counter))
+            {
+                _tablesAcquiringMap[tableTuple] = counter + 1;
+                if (_activeTables.Contains(tableTuple))
+                    return;
+            }
+            else
+            {
+                _tablesAcquiringMap[tableTuple] = 1;
+            }
+
+            if (LocalizationSettings.StringDatabase.IsTableLoaded(tableReference, locale))
+            {
+                _activeTables.Add(tableTuple);
+                return;
+            }
+
+            LocalizationSettings.StringDatabase.PreloadTables(tableReference, locale).WaitForCompletion();
+
+            if (_tablesAcquiringMap.ContainsKey(tableTuple))
+            {
+                _activeTables.Add(tableTuple);
+            }
+            else
+            {
+                LocalizationSettings.StringDatabase.ReleaseTable(tableReference, locale);
+                _activeTables.Remove(tableTuple);
+            }
+        }
+
         public void ReleaseTable(TableReference tableReference, Locale locale)
         {
             var tableTuple = (tableReference, locale);
